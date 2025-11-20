@@ -1,0 +1,93 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[pdf]{graphviz}
+\usepackage[autosize]{dot2texi}
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows}
+
+\title{Analyse de votre projet}
+\author{Pierre Viven, Flavien Sarafian, Liam Gibert, Yohann Saas}
+
+\begin{document}
+
+\maketitle
+
+\section{Analyse de la faisabilité de votre projet}
+Aucun cycle n'a été détecté dans le graphe lié à votre projet. Nous pouvons donc continuer l'analyse de celui-ci.
+\section{Tableau des descritptions}
+
+Voici le tableau des descriptions des tâches de votre projet. Il vous permet de comprendre le graphe fourni ci-après. \\  
+          \begin{tabular}{|l|M|}
+\hline
+Acronyme&Description \tabularnewline
+\hline
+A&Recherche d'un local\tabularnewline
+\hline
+B&Recherche d'un franchisé\tabularnewline
+\hline
+C&Consitution du dossier du franchisé\tabularnewline
+\hline
+D&Constitution du dossier à la CCI\tabularnewline
+\hline
+E&Formation du franchisé\tabularnewline
+\hline
+F&Aménagement du local\tabularnewline
+\hline
+G&Réfection façade, enseigne\tabularnewline
+\hline
+H&Equipement chambre froide\tabularnewline
+\hline
+I&Equipement rayonnages\tabularnewline
+\hline
+J&Implémentation du magasin (disposition des articles)\tabularnewline
+\hline
+K&Tirage en imprimerie de feuillets publicitaire \tabularnewline
+\hline
+L&Distribution de feuillets publicitaire\tabularnewline
+\hline
+M&Liste et envoi des invitations pour l'inauguration\tabularnewline
+\hline
+N&Inauguration du magasin\tabularnewline
+\hline
+\end{tabular}
+
+\section{Graphe de votre projet}
+Voici le graphe de votre projet. Les durées indiquées entre crochets sont la date de début au plus tôt et celle au plus tard de chaque noeud. Les chemins critiques sont en rouge.
+\begin{dot2tex}[neato,mathmode, scale = 0.8]
+digraph G {node [shape=circle];
+K -> L [label = 6, color = black, fontcolor = black, headlabel = "[66, 82]"];
+J -> N [label = 6, color = red, fontcolor = red, headlabel = "[84, 84]"];
+H -> J [label = 8, color = red, fontcolor = red, headlabel = "[78, 78]"];
+I -> J [label=5, color = black, fontcolor = black];
+D -> M [label = 10, color = black, fontcolor = black, headlabel = "[60, 78]"];
+M -> N [label = 6, color = black, fontcolor = black, headlabel = "[84, 84]"];
+L -> N [label=2, color = black, fontcolor = black];
+A -> D [label = 50, color = black, fontcolor = black, headlabel = "[50, 66]"];
+G -> J [label=8, color = black, fontcolor = black];
+B -> D [label=45, color = black, fontcolor = black];
+C -> N [label=15, color = black, fontcolor = black];
+F -> I [label = 20, color = black, fontcolor = black, headlabel = "[70, 73]"];
+D -> K [label = 10, color = black, fontcolor = black, headlabel = "[60, 76]"];
+A -> G [label = 50, color = black, fontcolor = black, headlabel = "[50, 70]"];
+E -> J [label=30, color = black, fontcolor = black];
+A -> F [label = 50, color = red, fontcolor = red, headlabel = "[50, 50]"];
+A -> C [label = 50, color = black, fontcolor = black, headlabel = "[50, 69]"];
+B -> C [label=45, color = black, fontcolor = black];
+B -> E [label = 45, color = black, fontcolor = black, headlabel = "[45, 48]"];
+F -> H [label = 20, color = red, fontcolor = red, headlabel = "[70, 70]"];
+}
+\end{dot2tex}
+
+\section{Chemin(s) critique(s) du graphe de votre projet}
+Voici les tâches critiques de votre projet, affichées dans l'ordre du/des chemin(s) critique(s) :\\A - F - H - J - N
+
+Leur durée est de 85 unité(s) de temps (unité potentiellement renseignée dans votre tableau).
+
+ Ceci signifie que le projet ne peut pas être terminé en moins de temps que cette durée. Dans une application réelle de ce projet, il ne faudrait pas que les tâches critiques (tâches intermédiaires dans ce(s) chemin(s) critique(s)) prennent du retard sous peine de retarder tout le projet.
+
+Remarque : cette valeur est peut être légègement sur-évaluée car les durées de tâches non-entières ont été arrondies à l'entier suppérieur.
+
+\\\section{Conclusion du rapport d'analyse}
+Votre projet est réalisable. Il faut cependant prévoir un délai de 85 jours pour le mener à bien.
+
+\end{document}

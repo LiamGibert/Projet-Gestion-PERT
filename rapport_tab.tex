@@ -1,0 +1,125 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[pdf]{graphviz}
+\usepackage[autosize]{dot2texi}
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows}
+
+\title{Analyse de votre projet}
+\author{Pierre Viven, Flavien Sarafian, Liam Gibert, Yohann Saas}
+
+\begin{document}
+
+\maketitle
+
+\section{Analyse de la faisabilité de votre projet}
+Aucun cycle n'a été détecté dans le graphe lié à votre projet. Nous pouvons donc continuer l'analyse de celui-ci.
+\section{Tableau des descritptions}
+
+Voici le tableau des descriptions des tâches de votre projet. Il vous permet de comprendre le graphe fourni ci-après. \\  
+          \begin{tabular}{|l|M|}
+\hline
+Acronyme&Description \tabularnewline
+\hline
+PC&Permis de construire\tabularnewline
+\hline
+F0&Fondations\tabularnewline
+\hline
+GE1&Passage des gaines et evacuations\tabularnewline
+\hline
+DRC&Dalle rez de chaussée\tabularnewline
+\hline
+MP&Murs porteurs\tabularnewline
+\hline
+DP&Dalles plafond\tabularnewline
+\hline
+GE2&Passage gaines et evacuation\tabularnewline
+\hline
+T&Toiture\tabularnewline
+\hline
+F&Fenêtres\tabularnewline
+\hline
+PE&Portes extérieures\tabularnewline
+\hline
+IE&Installation électrique et évacuation \tabularnewline
+\hline
+C&Chape\tabularnewline
+\hline
+C1&Carrelage du sol\tabularnewline
+\hline
+P&Parquets\tabularnewline
+\hline
+CM&Cloisons et menuiserie intérieure\tabularnewline
+\hline
+FC&Finition des cloisons\tabularnewline
+\hline
+IC&Implantation de la cuisine\tabularnewline
+\hline
+IW&Implantation des wc\tabularnewline
+\hline
+IS&Implantation des salles de bain\tabularnewline
+\hline
+PP&Peinture des plafonds\tabularnewline
+\hline
+PM&Peinture des murs \tabularnewline
+\hline
+S&Serrurerie \tabularnewline
+\hline
+R1&Revetement des sols (moquettes) \tabularnewline
+\hline
+R&Reception de la maison \tabularnewline
+\hline
+\end{tabular}
+
+\section{Graphe de votre projet}
+Voici le graphe de votre projet. Les durées indiquées entre crochets sont la date de début au plus tôt et celle au plus tard de chaque noeud. Les chemins critiques sont en rouge.
+\begin{dot2tex}[neato,mathmode, scale = 0.6]
+digraph G {node [shape=circle];
+PM -> R [label = 7, color = red, fontcolor = red, headlabel = "[160, 160]"];
+IW -> PP [label = 3, color = black, fontcolor = black, headlabel = "[146, 146]"];
+FC -> IW [label = 7, color = black, fontcolor = black, headlabel = "[139, 143]"];
+T -> PE [label = 14, color = black, fontcolor = black, headlabel = "[115, 160]"];
+C -> R1 [label = 7, color = black, fontcolor = black, headlabel = "[135, 160]"];
+T -> F [label = 14, color = red, fontcolor = red, headlabel = "[115, 115]"];
+C -> PE [label=7, color = black, fontcolor = black];
+DP -> GE2 [label = 7, color = red, fontcolor = red, headlabel = "[98, 98]"];
+C -> P [label = 7, color = black, fontcolor = black, headlabel = "[105, 115]"];
+CM -> S [label = 10, color = black, fontcolor = black, headlabel = "[132, 157]"];
+PP -> PM [label = 7, color = red, fontcolor = red, headlabel = "[153, 153]"];
+C -> C1 [label = 7, color = black, fontcolor = black, headlabel = "[105, 115]"];
+FC -> IC [label = 7, color = red, fontcolor = red, headlabel = "[139, 139]"];
+P -> CM [label = 7, color = black, fontcolor = black, headlabel = "[122, 122]"];
+MP -> DP [label = 14, color = red, fontcolor = red, headlabel = "[91, 91]"];
+S -> R1 [label=3, color = black, fontcolor = black];
+GE1 -> DRC [label = 3, color = red, fontcolor = red, headlabel = "[70, 70]"];
+GE2 -> IE [label = 3, color = black, fontcolor = black, headlabel = "[101, 160]"];
+IC -> PP [label=7, color = red, fontcolor = red];
+CM -> FC [label = 10, color = red, fontcolor = red, headlabel = "[132, 132]"];
+F -> CM [label=7, color = red, fontcolor = red];
+F0 -> GE1 [label = 7, color = red, fontcolor = red, headlabel = "[67, 67]"];
+IS -> PP [label=7, color = red, fontcolor = red];
+FC -> IS [label = 7, color = red, fontcolor = red, headlabel = "[139, 139]"];
+P -> S [label=7, color = black, fontcolor = black];
+DRC -> MP [label = 7, color = red, fontcolor = red, headlabel = "[77, 77]"];
+C1 -> CM [label=7, color = black, fontcolor = black];
+DP -> C [label = 7, color = black, fontcolor = black, headlabel = "[98, 108]"];
+GE2 -> T [label = 3, color = red, fontcolor = red, headlabel = "[101, 101]"];
+PC -> F0 [label = 60, color = red, fontcolor = red, headlabel = "[60, 60]"];
+}
+\end{dot2tex}
+
+\section{Chemin(s) critique(s) du graphe de votre projet}
+Voici les tâches critiques de votre projet, affichées dans l'ordre du/des chemin(s) critique(s) :\\PC - F0 - GE1 - DRC - MP - DP - GE2 - T - F - CM - FC - IC - PP - PM - R
+
+PC - F0 - GE1 - DRC - MP - DP - GE2 - T - F - CM - FC - IS - PP - PM - R
+
+Leur durée est de 161 unité(s) de temps (unité potentiellement renseignée dans votre tableau).
+
+ Ceci signifie que le projet ne peut pas être terminé en moins de temps que cette durée. Dans une application réelle de ce projet, il ne faudrait pas que les tâches critiques (tâches intermédiaires dans ce(s) chemin(s) critique(s)) prennent du retard sous peine de retarder tout le projet.
+
+Remarque : cette valeur est peut être légègement sur-évaluée car les durées de tâches non-entières ont été arrondies à l'entier suppérieur.
+
+\\\section{Conclusion du rapport d'analyse}
+Votre projet est réalisable. Il faut cependant prévoir un délai de 161 jours pour le mener à bien.
+
+\end{document}

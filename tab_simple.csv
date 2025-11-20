@@ -1,0 +1,6 @@
+"Identificateur","Description","Durée","Précédente(s)"
+"D","Tache de debut","2"
+"I1","Tache intermediaire 1","1","D"
+"I2","Tache intermediaire 2","3","D"
+"I3","Tache intermediaire 3","1","D"
+"F","Tache de fin","2","I1 I2 I3"
